@@ -1,0 +1,17 @@
+<h1>Weather App</h1>
+<%= form_with url: root_path, method: :get, local: true do %>
+  <%= label_tag :city, "Enter City Name" %>
+  <%= text_field_tag :city, params[:city] %>
+  <%= submit_tag "Get Weather" %>
+<% end %>
+
+<% if flash[:alert] %>
+  <p style="color:red;"><%= flash[:alert] %></p>
+<% end %>
+
+<% if @weather_data %>
+  <h2>Weather in <%= @weather_data["name"] %></h2>
+  <p>Temperature: <%= @weather_data["main"]["temp"] %> °C</p>
+  <p>Humidity: <%= @weather_data["main"]["humidity"] %>%</p>
+  <p>Condition: <%= @weather_data["weather"][0]["description"] %></p>
+<% end %>
